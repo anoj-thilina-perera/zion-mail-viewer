@@ -14,6 +14,7 @@ test('reads headers, encoded subjects and address groups', async () => {
   assert.deepEqual(mail.replyTo, [{ name: '', address: 'support@example.com' }]);
   assert.equal(mail.date, '2026-12-21T08:35:00.000Z');
   assert.ok(mail.headers.some((h) => h.name === 'Message-ID' && h.value === '<release-103@example.com>'));
+  assert.ok(mail.headers.some((h) => h.name === 'Subject' && h.value === mail.subject));
 });
 
 test('embeds cid images and lists only real attachments', async () => {
@@ -39,7 +40,7 @@ test('keeps forwarded emails as attachments that can be opened again', async () 
   assert.equal(mail.attachments.length, 1);
   const [forwarded] = mail.attachments;
   assert.equal(forwarded.mimeType, 'message/rfc822');
-  assert.match(forwarded.filename, /\.eml$/);
+  assert.equal(forwarded.filename, 'Café meeting.eml');
   const inner = await parseEml(forwarded.content);
   assert.equal(inner.subject, 'Café meeting');
 });
