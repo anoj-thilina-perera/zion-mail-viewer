@@ -219,6 +219,7 @@ button {
 .file-icon.image { background: #16a34a; }
 .file-icon.document { background: var(--accent); }
 .file-icon.archive { background: #9333ea; }
+.file-icon.calendar { background: #0891b2; }
 
 .chip-text {
   display: flex;

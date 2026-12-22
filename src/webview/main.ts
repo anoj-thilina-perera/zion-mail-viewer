@@ -191,6 +191,9 @@ function fileKind(attachment: ViewAttachment): string {
   if (attachment.mimeType.startsWith('image/')) {
     return 'image';
   }
+  if (attachment.mimeType === 'text/calendar' || extension === 'ics') {
+    return 'calendar';
+  }
   if (['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'txt', 'csv', 'odt', 'ods', 'odp', 'rtf', 'md'].includes(extension)) {
     return 'document';
   }
@@ -200,7 +203,7 @@ function fileKind(attachment: ViewAttachment): string {
   return 'file';
 }
 
-const ICONS: Record<string, string> = { mail: '✉', image: '▣', document: '▤', archive: '▥', file: '▢' };
+const ICONS: Record<string, string> = { mail: '✉', image: '▣', calendar: '▦', document: '▤', archive: '▥', file: '▢' };
 
 function renderAttachments(attachments: ViewAttachment[]): HTMLElement | null {
   const listed = attachments.filter((a) => !a.inline);
