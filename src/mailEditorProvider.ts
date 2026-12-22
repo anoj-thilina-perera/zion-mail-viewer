@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { AttachmentStore } from './attachments';
 import type { MailMessage } from './model';
 import { parseMail } from './parse';
 import type { FromViewer, ToViewer, ViewMessage } from './protocol';
@@ -8,14 +9,17 @@ const SAFE_LINK = /^(https?|mailto):/i;
 export class MailEditorProvider implements vscode.CustomReadonlyEditorProvider {
   static readonly viewType = 'zionMailViewer.mail';
 
-  constructor(private readonly context: vscode.ExtensionContext) {}
+  constructor(
+    private readonly context: vscode.ExtensionContext,
+    private readonly store: AttachmentStore,
+  ) {}
 
   openCustomDocument(uri: vscode.Uri): vscode.CustomDocument {
     return { uri, dispose: () => {} };
   }
 
   resolveCustomEditor(document: vscode.CustomDocument, panel: vscode.WebviewPanel): void {
-    new MailView(this.context, document.uri, panel);
+    new MailView(this.context, this.store, document.uri, panel);
   }
 }
 
@@ -28,6 +32,7 @@ class MailView {
 
   constructor(
     context: vscode.ExtensionContext,
+    private readonly store: AttachmentStore,
     private readonly uri: vscode.Uri,
     private readonly panel: vscode.WebviewPanel,
   ) {
@@ -80,9 +85,27 @@ class MailView {
       case 'openLink':
         void openLink(message.href);
         break;
+      case 'openAttachment':
+      case 'saveAttachment': {
+        const attachment = this.message?.attachments[message.index];
+        if (attachment) {
+          const action = message.type === 'openAttachment' ? this.store.open(attachment) : this.store.save(attachment, this.uri);
+          void action.catch((error) => this.reportError(`Could not ${message.type === 'openAttachment' ? 'open' : 'save'} ${attachment.filename}`, error));
+        }
+        break;
+      }
+      case 'saveAllAttachments': {
+        const listed = this.message?.attachments.filter((a) => !a.inline) ?? [];
+        void this.store.saveAll(listed, this.uri).catch((error) => this.reportError('Could not save the attachments', error));
+        break;
+      }
       default:
         break;
     }
+  }
+
+  private reportError(what: string, error: unknown): void {
+    void vscode.window.showErrorMessage(`${what}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
