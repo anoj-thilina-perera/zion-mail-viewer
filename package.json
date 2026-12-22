@@ -2,7 +2,7 @@
   "name": "zion-mail-viewer",
   "displayName": "Zion Mail Viewer – Open EML & Outlook MSG Files",
   "description": "Read .eml and Outlook .msg email files in VS Code: sender, recipients, the formatted message and its attachments. Remote images stay blocked until you allow them.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "zion-tech",
   "license": "MIT",
   "icon": "media/logo.png",

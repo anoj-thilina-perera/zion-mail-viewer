@@ -29,6 +29,10 @@ When you add or update a runtime dependency, run `npm run build` and then `node 
 
 Please use made-up people and `example.com` addresses only; never commit real emails.
 
+## Icon
+
+`media/logo.png` is drawn by `python3 scripts/make-icon.py design/zion-mark.png media/logo.png`; `design/zion-mark.png` is the Zion mark.
+
 ## Releases
 
 Bump `version` in `package.json`, update `changelog.md`, then push a tag `vX.Y.Z`. The Release workflow builds the `.vsix`, waits for approval in the `release` environment, publishes to the VS Code Marketplace (trusted publishing) and Open VSX, and creates the GitHub release.

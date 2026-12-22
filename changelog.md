@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 – 22 December 2026
+
+- New icon with the Zion mark.
+
 ## 1.0.0 – 22 December 2026
 
 First version.
