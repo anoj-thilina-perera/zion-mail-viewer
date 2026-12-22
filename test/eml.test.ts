@@ -44,3 +44,12 @@ test('keeps forwarded emails as attachments that can be opened again', async () 
   const inner = await parseEml(forwarded.content);
   assert.equal(inner.subject, 'Café meeting');
 });
+
+test('lists every real attachment of a typical team email', async () => {
+  const mail = await parseEml(fixture('team-update.eml'));
+  assert.deepEqual(
+    mail.attachments.filter((a) => !a.inline).map((a) => [a.filename, a.mimeType]),
+    [['Q4 summary.pdf', 'application/pdf'], ['team-photo.jpg', 'image/jpeg'], ['kick-off.ics', 'text/calendar']],
+  );
+  assert.equal(mail.attachments.filter((a) => a.inline).length, 1);
+});
