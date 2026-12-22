@@ -1,0 +1,105 @@
+{
+  "name": "zion-mail-viewer",
+  "displayName": "Zion Mail Viewer – Open EML & Outlook MSG Files",
+  "description": "Read .eml and Outlook .msg email files in VS Code: sender, recipients, the formatted message and its attachments. Remote images stay blocked until you allow them.",
+  "version": "0.1.0",
+  "publisher": "zion-tech",
+  "license": "MIT",
+  "icon": "media/logo.png",
+  "galleryBanner": {
+    "color": "#FFF4EC",
+    "theme": "light"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anoj-thilina-perera/zion-mail-viewer.git"
+  },
+  "homepage": "https://github.com/anoj-thilina-perera/zion-mail-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/anoj-thilina-perera/zion-mail-viewer/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "email",
+    "eml",
+    "msg",
+    "outlook",
+    "mail",
+    "viewer",
+    "preview",
+    "mime",
+    "attachments",
+    "thunderbird",
+    "rfc822",
+    "message"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zionMailViewer.mail",
+        "displayName": "Zion Mail Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.eml"
+          },
+          {
+            "filenamePattern": "*.msg"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "Zion Mail Viewer",
+      "properties": {
+        "zionMailViewer.remoteImages": {
+          "type": "string",
+          "enum": [
+            "block",
+            "allow"
+          ],
+          "enumDescriptions": [
+            "Block pictures loaded from the internet until you click \"Load images\". Senders can use them to see when and where you opened the email.",
+            "Always load pictures from the internet."
+          ],
+          "default": "block",
+          "description": "Whether pictures stored on the internet are shown when an email opens."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node esbuild.mjs --tests && node --test dist/test/",
+    "package": "node esbuild.mjs --production && vsce package --no-dependencies",
+    "vscode:prepublish": "node esbuild.mjs --production"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@kenjiuno/msgreader": "^1.29.0",
+    "dompurify": "^3.5.2",
+    "postal-mime": "^4.2.2"
+  }
+}

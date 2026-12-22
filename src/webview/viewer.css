@@ -1,0 +1,11 @@
+body {
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  margin: 0;
+}
+
+.status {
+  padding: 24px;
+  opacity: 0.8;
+}
