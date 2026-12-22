@@ -1,0 +1,70 @@
+From: "Zion Tech" <hello@example.com>
+To: Release list: Amara Silva <amara@example.org>, Kasun Fernando <kasun@example.org>;
+Cc: =?UTF-8?B?4LeD4LeU4Lav4LeS4Lat?= <sudith@example.net>
+Reply-To: support@example.com
+Subject: =?UTF-8?Q?Zion_Docs_1=2E0=2E3_is_out_=E2=80=93_what=E2=80=99s_new_=F0=9F=8E=89?=
+Date: Mon, 21 Dec 2026 14:05:00 +0530
+Message-ID: <release-103@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mixed-1"
+
+--mixed-1
+Content-Type: multipart/related; boundary="related-1"
+
+--related-1
+Content-Type: multipart/alternative; boundary="alt-1"
+
+--alt-1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Zion Docs 1.0.3 is out. Read the notes at https://example.com/notes.
+
+Thanks,
+Zion Tech
+
+--alt-1
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><style>h1{color:#e95109}</style></head><body>
+<p><img src=3D"cid:logo@zion" alt=3D"Zion logo" width=3D"48" height=3D"48"></p>
+<h1>Zion Docs 1.0.3 is out</h1>
+<p>Hello,</p>
+<p>The new version opens <b>Word</b>, <b>Excel</b> and <b>PowerPoint</b> files fas=
+ter. Read the <a href=3D"https://example.com/notes">release notes</a>.</p>
+<p><img src=3D"https://example.com/track.gif?u=3D42" alt=3D"" width=3D"1" heigh=
+t=3D"1"><img src=3D"https://example.com/banner.png" alt=3D"Banner" width=3D"300=
+"></p>
+<script>document.body.innerHTML =3D 'script ran';</script>
+<p onclick=3D"alert(1)">Thanks,<br>Zion Tech</p>
+</body></html>
+
+--alt-1--
+
+--related-1
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-ID: <logo@zion>
+Content-Disposition: inline; filename="logo.png"
+
+iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAk0lEQVR4nO3OsQ2AQAxD0WsZj/0n
+QKKkhwVAXBw7QcLS737zxnnsn2q0CwwyyCCDnt+2LroMMqgDlC9EkYMAjRCEaVQgWCMBZTR8UFJD
+BuU1TBBFQwOxNBwQUUMAcTVZEF2TAik0OEikAUE6DQKSasIgtSYGKtAEQDWaWVCZZgpUqXkB3VJY
+GWRQB6glgwwy6HegC9EQ+M/evCRHAAAAAElFTkSuQmCC
+
+--related-1--
+
+--mixed-1
+Content-Type: application/pdf; name="release-notes.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="release-notes.pdf"
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBv
+Ymo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlw
+ZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgMjAwIDEwMF0+PmVuZG9iagp0cmFpbGVy
+PDwvUm9vdCAxIDAgUj4+CiUlRU9GCg==
+
+--mixed-1--

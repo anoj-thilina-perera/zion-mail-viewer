@@ -1,11 +1,335 @@
+:root {
+  --gap: 16px;
+  --radius: 6px;
+  --border: var(--vscode-widget-border, var(--vscode-panel-border, rgba(128, 128, 128, 0.35)));
+  --muted: var(--vscode-descriptionForeground);
+  --accent: #e95109;
+}
+
 body {
   font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
   color: var(--vscode-foreground);
   background: var(--vscode-editor-background);
   margin: 0;
 }
 
+#app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
 .status {
-  padding: 24px;
-  opacity: 0.8;
+  color: var(--muted);
+}
+
+/* ---------- Header ---------- */
+
+.subject {
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 var(--gap);
+  overflow-wrap: anywhere;
+}
+
+.subject.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+}
+
+.meta-main {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.from-name {
+  font-weight: 600;
+}
+
+.from-address {
+  color: var(--muted);
+  margin-left: 6px;
+  overflow-wrap: anywhere;
+}
+
+.address-row {
+  color: var(--muted);
+}
+
+.address-row .label {
+  display: inline-block;
+  min-width: 3.2em;
+  margin-right: 4px;
+}
+
+.address-row .label::after {
+  content: ':';
+}
+
+.address {
+  color: var(--vscode-foreground);
+}
+
+.date {
+  flex: none;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.all-headers {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.all-headers summary {
+  cursor: pointer;
+  width: max-content;
+}
+
+.all-headers table {
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-family: var(--vscode-editor-font-family);
+  font-size: 0.9em;
+}
+
+.all-headers th,
+.all-headers td {
+  text-align: left;
+  vertical-align: top;
+  padding: 2px 12px 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.all-headers th {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* ---------- Attachments ---------- */
+
+.attachments {
+  margin-top: var(--gap);
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.attachments-heading {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--vscode-textLink-foreground);
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.attachments ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--vscode-editorWidget-background, transparent);
+  max-width: 100%;
+}
+
+.chip button {
+  background: none;
+  border: none;
+}
+
+.chip button:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+.chip-main {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  min-width: 0;
+  text-align: left;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.chip-save {
+  padding: 0 10px;
+  border-left: 1px solid var(--border) !important;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 1.1em;
+}
+
+.file-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 15px;
+  background: #6b7280;
+}
+
+.file-icon.mail { background: #2563eb; }
+.file-icon.image { background: #16a34a; }
+.file-icon.document { background: var(--accent); }
+.file-icon.archive { background: #9333ea; }
+
+.chip-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+}
+
+.chip-size {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+/* ---------- Body ---------- */
+
+.body-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--gap) 0 8px;
+  min-height: 1px;
+}
+
+.banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  background: var(--vscode-inputValidation-infoBackground, rgba(0, 120, 212, 0.12));
+  border: 1px solid var(--vscode-inputValidation-infoBorder, rgba(0, 120, 212, 0.4));
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+.banner button,
+.toggle button {
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+
+.banner button {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  white-space: nowrap;
+}
+
+.banner button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.toggle {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.toggle button {
+  background: var(--vscode-button-secondaryBackground);
+  color: var(--vscode-button-secondaryForeground);
+}
+
+.toggle button[aria-pressed='true'] {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+/* Email HTML is designed for a white page, so it keeps one in dark themes too. */
+.paper {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.mail-html {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: 0;
+}
+
+.mail-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size);
+  padding: 4px 0;
+}
+
+.mail-text a {
+  color: var(--vscode-textLink-foreground);
+}
+
+.error h1 {
+  font-size: 1.3em;
+}
+
+.error p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
